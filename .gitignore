@@ -1,0 +1,28 @@
+# 개인/개발용 디렉터리 (밑줄로 시작하는 폴더는 업로드하지 않음)
+_*/
+
+# Claude Code 관련 파일
+CLAUDE.md
+.claude/
+
+# 다운로드 결과물
+downloads/
+ebsi_downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 가상환경 / 빌드 산출물
+build/
+dist/
+
+# 에디터 / OS 생성 파일
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
