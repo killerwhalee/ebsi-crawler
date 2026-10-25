@@ -16,7 +16,7 @@ from rich.progress import (
     TransferSpeedColumn,
 )
 
-from crawler import download, fetch_years, search_exam
+from crawler import PAPER_TYPES, download, fetch_years, search_exam
 from subjects import SUBJECTS
 
 GRADE_MAP = {1: "고1", 2: "고2", 3: "고3"}
@@ -83,9 +83,19 @@ def main():
     ).execute()
     selected_entries = [e for e in subjects_entries if e[0] in set(selected_indices)]
 
+    paper_types = inquirer.checkbox(
+        message="자료 종류 선택 (Space: 토글, Ctrl+A: 전체 선택/해제):",
+        choices=[Choice(k, v, enabled=True) for k, v in PAPER_TYPES.items()],
+        validate=lambda x: len(x) > 0,
+        invalid_message="최소 하나 이상 선택해 주세요.",
+        transformer=lambda x: ", ".join(x),
+    ).execute()
+
     console.print("\n[bold]데이터를 검색하는 중입니다...[/bold]")
     try:
-        results = search_exam(years, grade, months, selected_entries)
+        results = search_exam(
+            years, grade, months, selected_entries, paper_types
+        )
     except requests.RequestException as e:
         console.print(f"[red]네트워크 오류가 발생했습니다: {e}[/red]")
         return
